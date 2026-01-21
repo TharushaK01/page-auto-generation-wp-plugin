@@ -161,7 +161,7 @@ function apg_handle_csv_upload()
     }
 
     $header = fgetcsv($file); // Read CSV header
-    // 🔧 Fix Excel BOM issue on first column (page_title)
+    //  Fix Excel BOM issue on first column (page_title)
     $header[0] = preg_replace('/^\xEF\xBB\xBF/', '', $header[0]);
     if (!$header) {
         error_log('CSV header not found');
@@ -172,7 +172,7 @@ function apg_handle_csv_upload()
     $count = 0;
 
     while (($row = fgetcsv($file)) !== false && $count < $num_pages) {
-        // 🔍 Debug column counts
+        // Debug column counts
         error_log('Header columns: ' . count($header));
         error_log('Row columns: ' . count($row));
 
@@ -229,7 +229,7 @@ function apg_handle_csv_upload()
 
         } else {
 
-            // ✅ Set featured image from CSV image_path
+            //  Set featured image from CSV image_path
             if ($image_path) {
                 $attachment_id = attachment_url_to_postid($image_path);
                 if ($attachment_id) {
