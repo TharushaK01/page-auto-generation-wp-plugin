@@ -88,6 +88,21 @@ function apg_admin_page_content()
                     ?>
                 </select>
             </p>
+            <!-- 
+update -->
+            <p>
+                Page Layout:
+                <select name="page_layout" required>
+                    <option value="">Select Layout</option>
+                    <option value="layout_1">Cover + Content</option>
+                    <option value="layout_2">Image center, Content</option>
+                    <option value="layout_3">Image Left, Text Right</option>
+                    <option value="layout_4">Minimal Text Only</option>
+                </select>
+            </p>
+
+
+
 
             <p>
                 Upload your data:
@@ -106,6 +121,9 @@ add_action('admin_init', 'apg_handle_csv_upload');
 
 function apg_handle_csv_upload()
 {
+    // update
+    $selected_layout = sanitize_text_field($_POST['page_layout'] ?? 'layout_1');
+
 
     error_log('Handler triggered'); // Check if handler runs at all
 
@@ -214,6 +232,92 @@ function apg_handle_csv_upload()
         $final_content = str_replace('{{content3}}', $content3, $final_content);
 
         $final_content = str_replace('{{image_path}}', $image_path, $final_content);
+
+        // Page template
+        switch ($selected_layout) {
+
+            case 'layout_1':
+                $template = '
+<!-- wp:cover {"url":"' . esc_url($image_path) . '","dimRatio":40,"align":"full"} -->
+<div class="wp-block-cover alignfull" style="background-image:url(' . esc_url($image_path) . ')">
+    <span class="wp-block-cover__background has-background-dim"></span>
+    <div class="wp-block-cover__inner-container">
+        <h1>' . esc_html($title1) . '</h1>
+        <p>' . wp_kses_post($content1) . '</p>
+    </div>
+</div>
+<!-- /wp:cover -->
+
+<!-- wp:group -->
+<div class="wp-block-group">
+    <h2>' . esc_html($title2) . '</h2>
+    <p>' . wp_kses_post($content2) . '</p>
+
+    <h2>' . esc_html($title3) . '</h2>
+    <p>' . wp_kses_post($content3) . '</p>
+</div>
+<!-- /wp:group -->
+';
+                break;
+
+                case 'layout_2':
+    $template = '
+
+<!-- wp:image {"align":"center","sizeSlug":"large"} -->
+<figure class="wp-block-image aligncenter size-large">
+    <img src="' . esc_url($image_path) . '" alt="" />
+</figure>
+<!-- /wp:image -->
+<!-- wp:group -->
+<div class="wp-block-group">
+   <h1>' . esc_html($title1) . '</h1>
+    <p>' . wp_kses_post($content1) . '</p>
+
+    <h2>' . esc_html($title2) . '</h2>
+    <p>' . wp_kses_post($content2) . '</p>
+
+    <h2>' . esc_html($title3) . '</h2>
+    <p>' . wp_kses_post($content3) . '</p>
+</div>
+<!-- /wp:group -->
+
+
+';
+    break;
+
+
+            case 'layout_3':
+                $template = '
+<!-- wp:columns -->
+<div class="wp-block-columns">
+    <div class="wp-block-column">
+        <img src="' . esc_url($image_path) . '" />
+    </div>
+    <div class="wp-block-column">
+        <h1>' . esc_html($title1) . '</h1>
+        <p>' . wp_kses_post($content1) . '</p>
+    </div>
+</div>
+<!-- /wp:columns -->
+';
+                break;
+
+            case 'layout_4':
+                $template = '
+<!-- wp:group -->
+<div class="wp-block-group">
+    <h1>' . esc_html($title1) . '</h1>
+    <p>' . wp_kses_post($content1) . '</p>
+</div>
+<!-- /wp:group -->
+';
+                break;
+        }
+
+
+        $final_content = $template;
+
+
 
         $insert_id = wp_insert_post([
             'post_title' => $page_title,
