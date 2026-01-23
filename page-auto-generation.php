@@ -16,6 +16,25 @@
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly.
 }
+// for fix the error 
+/**
+ * Convert curly apostrophes to standard apostrophes and sanitize text for WordPress
+ */
+function apg_clean_csv_text($text) {
+    // Remove surrounding double quotes if they exist
+    $text = trim($text, '"');
+    
+    // Convert curly apostrophes / quotes to standard
+    $text = str_replace("’", "'", $text);
+    $text = str_replace("‘", "'", $text);
+    $text = str_replace("“", '"', $text);
+    $text = str_replace("”", '"', $text);
+    
+    // Clean for WordPress
+    return wp_kses_post($text);
+}
+
+
 
 // for check files are loading or not
 define('APG_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -203,25 +222,26 @@ function apg_handle_csv_upload()
         $data = array_combine($header, $row);
 
 
-        $page_title = sanitize_text_field($data['page_title'] ?? '');
+        $page_title = apg_clean_csv_text($data['page_title'] ?? '');
 
-        $title1 = sanitize_text_field($data['title1'] ?? '');
-        $content1 = wp_kses_post($data['content1'] ?? '');
+        $title1 = apg_clean_csv_text($data['title1'] ?? '');
+        $content1 = apg_clean_csv_text($data['content1'] ?? '');
 
-        $title2 = sanitize_text_field($data['title2'] ?? '');
-        $content2 = wp_kses_post($data['content2'] ?? '');
+        $title2 = apg_clean_csv_text($data['title2'] ?? '');
+        $content2 = apg_clean_csv_text($data['content2'] ?? '');
 
-        $title3 = sanitize_text_field($data['title3'] ?? '');
-        $content3 = wp_kses_post($data['content3'] ?? '');
+        $title3 = apg_clean_csv_text($data['title3'] ?? '');
+        $content3 = apg_clean_csv_text($data['content3'] ?? '');
 
-        $title4 = sanitize_text_field($data['title4'] ?? '');
-        $content4 = wp_kses_post($data['content4'] ?? '');
+        $title4 = apg_clean_csv_text($data['title4'] ?? '');
+        $content4 = apg_clean_csv_text($data['content4'] ?? '');
 
-        $title5 = sanitize_text_field($data['title5'] ?? '');
-        $content5 = wp_kses_post($data['content5'] ?? '');
+        $title5 = apg_clean_csv_text($data['title5'] ?? '');
+        $content5 = apg_clean_csv_text($data['content5'] ?? '');
+        
+        $title6 = apg_clean_csv_text($data['title6'] ?? '');
+        $content6 = apg_clean_csv_text($data['content6'] ?? '');
 
-        $title6 = sanitize_text_field($data['title6'] ?? '');
-        $content6 = wp_kses_post($data['content6'] ?? '');
 
         $image_path = esc_url_raw($data['image_path'] ?? '');
 
@@ -249,7 +269,7 @@ function apg_handle_csv_upload()
 
         $final_content = str_replace('{{title6}}', $title6, $final_content);
         $final_content = str_replace('{{content6}}', $content6, $final_content);
-        
+
 
         $final_content = str_replace('{{image_path}}', $image_path, $final_content);
 
