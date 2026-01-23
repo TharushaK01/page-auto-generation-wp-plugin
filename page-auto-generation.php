@@ -98,6 +98,7 @@ update -->
                     <option value="layout_2">Image center, Content</option>
                     <option value="layout_3">Image Left, Text Right</option>
                     <option value="layout_4">Minimal Text Only</option>
+                    <option value="layout_5">Blog</option>
                 </select>
             </p>
 
@@ -213,6 +214,15 @@ function apg_handle_csv_upload()
         $title3 = sanitize_text_field($data['title3'] ?? '');
         $content3 = wp_kses_post($data['content3'] ?? '');
 
+        $title4 = sanitize_text_field($data['title4'] ?? '');
+        $content4 = wp_kses_post($data['content4'] ?? '');
+
+        $title5 = sanitize_text_field($data['title5'] ?? '');
+        $content5 = wp_kses_post($data['content5'] ?? '');
+
+        $title6 = sanitize_text_field($data['title6'] ?? '');
+        $content6 = wp_kses_post($data['content6'] ?? '');
+
         $image_path = esc_url_raw($data['image_path'] ?? '');
 
         if (empty($page_title)) {
@@ -230,6 +240,16 @@ function apg_handle_csv_upload()
 
         $final_content = str_replace('{{title3}}', $title3, $final_content);
         $final_content = str_replace('{{content3}}', $content3, $final_content);
+
+        $final_content = str_replace('{{title4}}', $title4, $final_content);
+        $final_content = str_replace('{{content4}}', $content4, $final_content);
+
+        $final_content = str_replace('{{title5}}', $title5, $final_content);
+        $final_content = str_replace('{{content5}}', $content5, $final_content);
+
+        $final_content = str_replace('{{title6}}', $title6, $final_content);
+        $final_content = str_replace('{{content6}}', $content6, $final_content);
+        
 
         $final_content = str_replace('{{image_path}}', $image_path, $final_content);
 
@@ -255,13 +275,22 @@ function apg_handle_csv_upload()
 
     <h2>' . esc_html($title3) . '</h2>
     <p>' . wp_kses_post($content3) . '</p>
+
+    <h2>' . esc_html($title4) . '</h2>
+    <p>' . wp_kses_post($content4) . '</p>
+
+    <h2>' . esc_html($title5) . '</h2>
+    <p>' . wp_kses_post($content5) . '</p>
+
+    <h2>' . esc_html($title6) . '</h2>
+    <p>' . wp_kses_post($content6) . '</p>
 </div>
 <!-- /wp:group -->
 ';
                 break;
 
-                case 'layout_2':
-    $template = '
+            case 'layout_2':
+                $template = '
 
 <!-- wp:image {"align":"center","sizeSlug":"large"} -->
 <figure class="wp-block-image aligncenter size-large">
@@ -278,12 +307,21 @@ function apg_handle_csv_upload()
 
     <h2>' . esc_html($title3) . '</h2>
     <p>' . wp_kses_post($content3) . '</p>
+
+    <h2>' . esc_html($title4) . '</h2>
+    <p>' . wp_kses_post($content4) . '</p>
+
+    <h2>' . esc_html($title5) . '</h2>
+    <p>' . wp_kses_post($content5) . '</p>
+
+    <h2>' . esc_html($title6) . '</h2>
+    <p>' . wp_kses_post($content6) . '</p>
 </div>
 <!-- /wp:group -->
 
 
 ';
-    break;
+                break;
 
 
             case 'layout_3':
@@ -296,6 +334,21 @@ function apg_handle_csv_upload()
     <div class="wp-block-column">
         <h1>' . esc_html($title1) . '</h1>
         <p>' . wp_kses_post($content1) . '</p>
+
+    <h2>' . esc_html($title2) . '</h2>
+    <p>' . wp_kses_post($content2) . '</p>
+    
+    <h2>' . esc_html($title3) . '</h2>
+    <p>' . wp_kses_post($content3) . '</p>
+
+    <h2>' . esc_html($title4) . '</h2>
+    <p>' . wp_kses_post($content4) . '</p>
+
+    <h2>' . esc_html($title5) . '</h2>
+    <p>' . wp_kses_post($content5) . '</p>
+
+    <h2>' . esc_html($title6) . '</h2>
+    <p>' . wp_kses_post($content6) . '</p>
     </div>
 </div>
 <!-- /wp:columns -->
@@ -308,10 +361,62 @@ function apg_handle_csv_upload()
 <div class="wp-block-group">
     <h1>' . esc_html($title1) . '</h1>
     <p>' . wp_kses_post($content1) . '</p>
+    
+    <h2>' . esc_html($title2) . '</h2>
+    <p>' . wp_kses_post($content2) . '</p>
+    
+    <h2>' . esc_html($title3) . '</h2>
+    <p>' . wp_kses_post($content3) . '</p>
+
+    <h2>' . esc_html($title4) . '</h2>
+    <p>' . wp_kses_post($content4) . '</p>
+
+    <h2>' . esc_html($title5) . '</h2>
+    <p>' . wp_kses_post($content5) . '</p>
+
+    <h2>' . esc_html($title6) . '</h2>
+    <p>' . wp_kses_post($content6) . '</p>
 </div>
 <!-- /wp:group -->
 ';
                 break;
+
+
+            case 'layout_5':
+                $template = '
+<h1>' . esc_html($title1) . '</h1>
+<!-- wp:image {"align":"center","sizeSlug":"large"} -->
+<figure class="wp-block-image aligncenter size-large">
+    <img src="' . esc_url($image_path) . '" alt="" />
+</figure>
+<!-- /wp:image -->
+<!-- wp:group -->
+<div class="wp-block-group">
+   
+    <p>' . wp_kses_post($content1) . '</p>
+
+    <h2>' . esc_html($title2) . '</h2>
+    <p>' . wp_kses_post($content2) . '</p>
+
+    <h2>' . esc_html($title3) . '</h2>
+    <p>' . wp_kses_post($content3) . '</p>
+    
+    <h2>' . esc_html($title4) . '</h2>
+    <p>' . wp_kses_post($content4) . '</p>
+
+    <h2>' . esc_html($title5) . '</h2>
+    <p>' . wp_kses_post($content5) . '</p>
+
+    <h2>' . esc_html($title6) . '</h2>
+    <p>' . wp_kses_post($content6) . '</p>
+</div>
+<!-- /wp:group -->
+
+
+';
+                break;
+
+
         }
 
 
