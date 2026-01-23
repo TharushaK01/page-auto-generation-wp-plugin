@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name:       Page Auto Generation
+ * Plugin Name:       Page Auto Generator
  * Description:       Example block scaffolded with Create Block tool.
  * Version:           0.1.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
- * Author:            The WordPress Contributors
+ * Author:            tharushak
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       page-auto-generation
@@ -20,16 +20,17 @@ if (!defined('ABSPATH')) {
 /**
  * Convert curly apostrophes to standard apostrophes and sanitize text for WordPress
  */
-function apg_clean_csv_text($text) {
+function apg_clean_csv_text($text)
+{
     // Remove surrounding double quotes if they exist
     $text = trim($text, '"');
-    
+
     // Convert curly apostrophes / quotes to standard
     $text = str_replace("’", "'", $text);
     $text = str_replace("‘", "'", $text);
     $text = str_replace("“", '"', $text);
     $text = str_replace("”", '"', $text);
-    
+
     // Clean for WordPress
     return wp_kses_post($text);
 }
@@ -238,7 +239,7 @@ function apg_handle_csv_upload()
 
         $title5 = apg_clean_csv_text($data['title5'] ?? '');
         $content5 = apg_clean_csv_text($data['content5'] ?? '');
-        
+
         $title6 = apg_clean_csv_text($data['title6'] ?? '');
         $content6 = apg_clean_csv_text($data['content6'] ?? '');
 
@@ -475,8 +476,43 @@ function apg_handle_csv_upload()
         $count++;
     }
 
+
     fclose($file);
+
+    // Store success message
+    set_transient(
+        'apg_success_notice',
+        sprintf('%d pages generated successfully!', $count),
+        30
+    );
+
+    // Redirect to avoid resubmission
+    wp_safe_redirect(
+        add_query_arg('apg_status', 'success', menu_page_url('apg-auto-page-generator', false))
+    );
+    exit;
+
+
 }
+
+function apg_admin_success_notice()
+{
+    if (!isset($_GET['apg_status']) || $_GET['apg_status'] !== 'success') {
+        return;
+    }
+
+    $message = get_transient('apg_success_notice');
+
+    if ($message) {
+        ?>
+        <div class="notice notice-success is-dismissible">
+            <p><strong>✅ <?php echo esc_html($message); ?></strong></p>
+        </div>
+        <?php
+        delete_transient('apg_success_notice');
+    }
+}
+add_action('admin_notices', 'apg_admin_success_notice');
 
 
 ?>
