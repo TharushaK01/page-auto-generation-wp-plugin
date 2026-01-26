@@ -65,12 +65,15 @@ WordPress 6.7 or higher and PHP 7.4 or higher are required for proper functional
 
 == Screenshots ==
 
-1. This screen shot description corresponds to screenshot-1.(png|jpg|jpeg|gif). Note that the screenshot is taken from
-the /assets directory or the directory that contains the stable readme.txt (tags or trunk). Screenshots in the /assets
-directory take precedence. For example, `/assets/screenshot-1.png` would win over `/tags/4.3/screenshot-1.png`
-(or jpg, jpeg, gif).
-2. This is the second screen shot
-
+1. Auto Page Generator plugin dashboard displaying CSV upload, parent page selection, layout options, and page generation controls.
+2. Plugin dashboard with a sample CSV file uploaded and validated for page creation.
+3. Page generation completed successfully notification shown in the plugin dashboard.
+4. Front-end view of an automatically generated page using the Image Center with Content layout.
+5. Front-end view of an automatically generated page using the Cover + Content layout.
+6. Front-end view of an automatically generated page using the Blog layout.
+7. Front-end view of an automatically generated page using the Image Left and Content Right layout.
+8. Front-end view of an automatically generated page using the Minimal Text Only layout.
+ 
 == Changelog ==
 
 = 0.1.0 =
