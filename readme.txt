@@ -77,10 +77,30 @@ WordPress 6.7 or higher and PHP 7.4 or higher are required for proper functional
 == Changelog ==
 
 = 0.1.0 =
-* Release
+* Initial release of the Page Auto Generation plugin.
+* Added CSV-based automatic page creation.
+* Included multiple predefined page layout options.
+* Support for parent page selection during page generation.
 
-== Arbitrary section ==
 
-You may provide arbitrary sections, in the same format as the ones above. This may be of use for extremely complicated
-plugins where more information needs to be conveyed that doesn't fit into the categories of "description" or
-"installation." Arbitrary sections will be shown below the built-in sections outlined above.
+== CSV File Format ==
+
+The plugin uses a CSV file to generate pages automatically.  
+A sample CSV file is included in the `sample-data` folder.
+
+Important guidelines:
+* The first row must contain column headers.
+* All text values (titles and content) must be wrapped in double quotes.
+* Special characters and long paragraphs are supported.
+* Each row represents one page.
+
+Example supported columns:
+* page_title
+* title1, content1
+* title2, content2
+* title3, content3
+* title4, content4
+* title5, content5
+* title6, content6
+* image_path
+
